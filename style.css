@@ -17,7 +17,22 @@
 
 .sec2{
     margin-top: 100px;
-    table,del-sec{
+    .searchsec{
+        .buttons{
+            button{
+                @media screen and ( max-width:767px ) {
+                    width: 100% !important;
+                    margin: 3px;
+            }
+        }
+        }
+    }
+    table{
+        @media screen and ( max-width:767px ) {
+            min-width: 600px;
+        }
+    }
+    .del-sec{
         @media screen and ( max-width:767px ) {
             width: 98%;
         }

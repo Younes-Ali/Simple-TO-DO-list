@@ -10,7 +10,7 @@ let upbtn = document.getElementById('upbtn');
 let pin = document.getElementById('pin');
 
 
-let moodSerch = 'Title';
+let moodSerch = 'Name';
 let moodC_U = 'create';
 let pinStatus = false;
 
@@ -67,7 +67,7 @@ submit.onclick = function (){
     if(!checkEmpty()){
         let newTask = {
             name_ : taskName.value,
-            status_ : getStatus(),
+            status_ : getStatus().toLowerCase(),
             done : false,
             pin : pinStatus,
         }
@@ -210,4 +210,52 @@ let makePin = () =>{
         pin.classList.remove("text-warning");
         pinStatus = false;
     }
+}
+
+function getSearchMood(id){
+    if(id == 'searchByName'){
+        moodSerch = 'Name';
+    }
+    else{
+        moodSerch = 'Status';
+    }
+    search.placeholder = 'Search By '+moodSerch;
+    search.focus();
+    search.value = '';
+    showTasks();
+}
+
+function searchItem(value){
+    let item = '';
+    for(let i = 0; i < dataTask.length; i++){
+        if(moodSerch == 'Name'){       
+                if(dataTask[i].name_.includes(value)){
+                    item += `
+                        <tr>
+                            <td class="border-2 border-black p-1">${i+1}</td>
+                            <td class="border-2 border-black p-1">${dataTask[i].done ? `<s style="color: gray;">${dataTask[i].name_}</s>` : dataTask[i].name_}</td>
+                            <td class="border-2 border-black p-1">${dataTask[i].status_}</td>
+                            <td class="border-2 border-black p-1"><button id="done" onclick="doneItem(${i})" class="btn btn-success p-1 w-100 rounded-2xl text-black text-lg fw-bold">Done</button></td>
+                            <td class="border-2 border-black p-1"><button id="edit" onclick="upItem(${i})" class="btn btn-warning p-1 w-100 rounded-2xl text-black text-lg fw-bold">Edit</button></td>
+                            <td class="border-2 border-black p-1"><button id="del" onclick="delItem(${i})" class="btn btn-danger p-1 w-100 rounded-2xl text-black text-lg fw-bold">Del</button></td>
+                        </tr>
+                    `;
+            }
+        }
+        else{
+                if(dataTask[i].status_.includes(value.toLowerCase())){
+                    item += `
+                    <tr>
+                            <td class="border-2 border-black p-1">${i+1}</td>
+                            <td class="border-2 border-black p-1">${dataTask[i].done ? `<s style="color: gray;">${dataTask[i].name_}</s>` : dataTask[i].name_}</td>
+                            <td class="border-2 border-black p-1">${dataTask[i].status_}</td>
+                            <td class="border-2 border-black p-1"><button id="done" onclick="doneItem(${i})" class="btn btn-success p-1 w-100 rounded-2xl text-black text-lg fw-bold">Done</button></td>
+                            <td class="border-2 border-black p-1"><button id="edit" onclick="upItem(${i})" class="btn btn-warning p-1 w-100 rounded-2xl text-black text-lg fw-bold">Edit</button></td>
+                            <td class="border-2 border-black p-1"><button id="del" onclick="delItem(${i})" class="btn btn-danger p-1 w-100 rounded-2xl text-black text-lg fw-bold">Del</button></td>
+                    </tr>
+                `;
+            }
+        }
+    }
+    document.getElementById('tbody').innerHTML = item;
 }
