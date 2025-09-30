@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap sheeet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+    <!-- CSS sheet -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Font awesome link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>To Do</title>
+</head>
+<body class="">
+    <button id="upbtn" onclick="toUp()" class="position-fixed bg-warning text-black fw-bold text-center border-2 border-black rounded-3 visually-hidden">Up</button>
+    <section class="sec1 w-100 container d-flex flex-column flex-md-row justify-content-center align-items-center gap-4">
+        <div class="input-group shadow w-75 d-flex flex-nowrap rounded-3 align-items-center" style="border: 2px solid rgb(234, 173, 19) !important;">
+            <span class="input-group-text" id="addon-wrapping" style="border-right: 2px solid rgb(234, 173, 19) !important;"><i class="fa-solid fa-list-check"></i></span>
+            <input id="taskName" type="text" class="form-control" placeholder="Enter Your Task" aria-label="" aria-describedby="addon-wrapping" style="border-right: 2px solid rgb(234, 173, 19) !important;">
+            <i id="pin" onclick="makePin()" class="fa-regular fa-bookmark" style="margin: 2px !important;"></i>
+        </div>
+        <div class="button-sec1 btn-group">
+        <button type="button" class="btn btn-warning fw-bold">Status</button>
+        <button type="button" class="btn btn-warning dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="visually-hidden">Toggle Dropdown</span>
+        </button>
+        <ul class="dropdown-menu text-uppercase">
+            <li class="w-100 dropdown-item">
+                <input id="todo" type="radio" name="status" class="" value="To Do" checked>
+                <label for="todo">To Do</label>
+            </li>
+            <li class="w-100 dropdown-item">
+                <input id="inprogress" type="radio" name="status" class="" value="In Progress">
+                <label for="inprogress">In progress</label>
+            </li>
+            <li class="w-100 dropdown-item">
+                <input id="onhold" type="radio" name="status" class="" value="On Hold">
+                <label for="onhold">On hold</label>
+            </li>
+            <li class="w-100 dropdown-item">
+                <input id="review" type="radio" name="status" class="" value="Review">
+                <label for="review">Review</label>
+            </li>
+            <li class="w-100 dropdown-item">
+                <input id="done" type="radio" name="status" class="" value="Done">
+                <label for="done">Done</label>
+            </li>
+        </ul>
+        </div>
+        <button type="button" id="submit" class="button-sec1 btn flex-grow-1 btn-warning fw-bold">ADD</button>
+    </section>
+    <section class="sec2 w-100 container d-flex flex-column justify-content-center align-items-center ">
+        <div class="searchsec w-100 mb-5">
+            <input class="form-control shadow border-warning p-2 border-2 w-100 rounded" id="search" type="text" placeholder="Search" onkeyup="searchItem(this.value)">
+            <div class="mt-4 d-flex flex-row flex-md-column justify-content-between gap-0 gap-md-4">
+                <button onclick="getSearchMood(this.id)" class="bg-warning p-1 w-25 rounded-2 text-black fw-bold " id="searchByName">Search By Name</button>
+                <button onclick="getSearchMood(this.id)" class="bg-warning p-1 w-25 rounded-2 text-black fw-bold " id="searchByStatus">Search By Status</button>
+            </div>
+        </div>
+        <div id="delsec" class="del-sec mb-4 d-flex gap-3 w-100 visually-hidden">
+            <button class="btn btn-danger p-1 w-75 rounded-3 text-black text-lg fw-bold " id="delAll">Delete All</button>
+            <small  class="bg-warning text-black flex-grow-1 p-2 rounded ml-2 fw-bold text-xl text-center" id="totalItems">0</small>
+        </div>
+        <table class="table table-dark text-center">
+            <thead class="text-uppercase">
+                <tr>
+                    <th class="border-2 border-black p-1">#ID</th>
+                    <th class="border-2 border-black p-1">Task</th>
+                    <th class="border-2 border-black p-1">Status</th>
+                    <th class="border-2 border-black p-1">Done</th>
+                    <th class="border-2 border-black p-1">Update</th>
+                    <th class="border-2 border-black p-1">Delete</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Script for bootstrab -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Script for swal alerts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Script sheet -->
+    <script src="./script.js"></script>
+</body>
+</html>

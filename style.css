@@ -1,0 +1,25 @@
+
+#upbtn{
+    width: 50px;
+    height: 50px;
+    right: 20px;
+    bottom: 100px;
+}
+
+.sec1{
+    margin-top: 100px;
+    .button-sec1{
+        @media screen and ( max-width:767px ) {
+            width: 75%;
+        }
+    }
+}
+
+.sec2{
+    margin-top: 100px;
+    table,del-sec{
+        @media screen and ( max-width:767px ) {
+            width: 98%;
+        }
+    }
+}
